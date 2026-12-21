@@ -1,0 +1,453 @@
+.bt-settings {
+  --inset: clamp(14px, 1.4vw, 24px);
+  container: bt-settings / inline-size;
+  font-size: 13px;
+  color: #4f6282;
+  padding: 16px var(--inset) 0;
+}
+.bt-settings h2 {
+  color: var(--text);
+}
+.bt-period-top,
+.bt-risk,
+.bt-set-footer {
+  flex-wrap: wrap;
+}
+.bt-count {
+  font-size: 12px;
+  color: var(--primary);
+}
+.bt-periods {
+  display: flex;
+  gap: 3px;
+  background: #f3f6fa;
+  border: 1px solid #eaeff7;
+  border-radius: 8px;
+  padding: 3px;
+}
+.bt-periods button {
+  border-radius: 5px;
+  padding: 3px 11px;
+  font-size: 12px;
+  color: #526889;
+  white-space: nowrap;
+}
+.bt-periods button:hover {
+  color: var(--primary);
+}
+.bt-periods button[aria-pressed="true"] {
+  color: var(--primary);
+  font-weight: 600;
+  background: white;
+  box-shadow: 0 1px 4px #223c7c1c;
+}
+.bt-period,
+.bt-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+}
+.bt-period {
+  grid-template-columns: 235px 235px minmax(0, 1fr);
+  margin-top: 12px;
+}
+.bt-settings .trading-control,
+.bt-money,
+.bt-choice {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  width: 100%;
+  gap: 6px;
+  border: 1px solid #dbe4f3;
+  border-radius: 7px;
+  margin-top: 5px;
+}
+.bt-settings .trading-control {
+  justify-content: space-between;
+}
+.bt-settings .trading-fields {
+  margin-left: auto;
+}
+.bt-settings .trading-control button:last-child {
+  margin-left: auto;
+}
+.bt-settings .trading-control:focus-within,
+.bt-money:focus-within,
+.bt-choice:hover {
+  border-color: #8cacff;
+  box-shadow: 0 0 0 3px #3368ef0d;
+}
+.bt-timeline {
+  margin-left: 12px;
+}
+.bt-track {
+  /* 即使只选中一个交易日，也能分别拖动两端和中间。 */
+  --grip: 13px;
+  margin: 0 calc(17px + var(--grip));
+  position: relative;
+  height: 28px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.bt-track::before,
+.bt-window::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 6px;
+  border-radius: 5px;
+  background: #e3eaf6;
+}
+.bt-window {
+  position: absolute;
+  inset: 0 calc(100% - var(--to) - var(--grip)) 0 calc(var(--from) - var(--grip));
+  cursor: grab;
+}
+.bt-window::before {
+  background: var(--primary);
+  border-radius: 0;
+}
+.bt-window::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 26px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 7px;
+  background: linear-gradient(
+      90deg,
+      transparent 0 8px,
+      #a9c2ff 8px 10px,
+      transparent 10px 12px,
+      #a9c2ff 12px 14px,
+      transparent 14px 16px,
+      #a9c2ff 16px 18px,
+      transparent 18px
+    )
+    center / 100% 6px no-repeat var(--primary);
+}
+.bt-window:active {
+  cursor: grabbing;
+}
+.bt-track [role="slider"] {
+  position: absolute;
+  top: 3px;
+  height: 22px;
+  width: 16px;
+  border-radius: 5px;
+  background: white;
+  border: 2px solid var(--primary);
+  box-shadow: 0 2px 5px #2d5caa25;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+}
+.bt-track [role="slider"]::after {
+  content: "";
+  width: 2px;
+  height: 8px;
+  background: #82a7ff;
+}
+.bt-track [role="slider"]:hover {
+  background: var(--soft);
+}
+.bt-track [data-drag="0"] {
+  right: calc(100% - var(--from) + var(--grip));
+}
+.bt-track [data-drag="1"] {
+  left: calc(var(--to) + var(--grip));
+}
+.bt-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+.bt-fields {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.bt-choice {
+  padding: 0 11px;
+  color: var(--text);
+}
+.bt-choice strong {
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bt-choice .tag {
+  margin-left: 3px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.bt-choice svg {
+  margin-left: auto;
+  color: #7791ba;
+}
+.bt-money {
+  padding-right: 12px;
+}
+.bt-money input,
+.bt-money input:focus {
+  flex: 1;
+  color: var(--text);
+  border: 0;
+  box-shadow: none;
+  font-weight: 500;
+}
+.bt-money small {
+  color: var(--primary);
+  white-space: nowrap;
+}
+.bt-date-note,
+.bt-warning {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--primary);
+}
+.bt-error {
+  color: #c43a37;
+}
+.bt-risk {
+  padding: 14px 0;
+}
+.bt-assumptions {
+  margin: 0 0 12px;
+  color: #975415;
+  font-size: 12px;
+}
+.bt-risk .btn {
+  color: #3c5d9a;
+}
+.bt-risks {
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.bt-risks .tag {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.bt-risks [data-clear],
+.bt-option-foot [data-reset] {
+  color: var(--primary);
+  font-size: 12px;
+}
+.bt-set-footer {
+  background: #f9fbfe;
+  margin: 0 calc(-1 * var(--inset));
+  padding: 12px var(--inset);
+  border-top: 1px solid #ebeff6;
+  border-radius: 0 0 var(--radius) var(--radius);
+  gap: 18px;
+}
+.bt-set-footer select {
+  font-size: 12px;
+  height: 32px;
+  color: var(--text);
+}
+.bt-times {
+  flex-wrap: wrap;
+  color: #607594;
+  font-size: 12px;
+  gap: 12px;
+}
+.bt-commission {
+  cursor: pointer;
+  color: var(--text);
+  gap: 7px;
+}
+.bt-commission input[type="checkbox"] {
+  appearance: none;
+  cursor: pointer;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: 12px;
+  background: #b4c1d5;
+  padding: 3px;
+  flex: none;
+}
+.bt-commission input::before {
+  content: "";
+  display: block;
+  border-radius: 100%;
+  background: white;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s;
+}
+.bt-commission input:checked {
+  background: var(--primary);
+}
+.bt-commission input:checked::before {
+  transform: translateX(14px);
+}
+.bt-fees {
+  flex-basis: 100%;
+  order: 1;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+.bt-fees small {
+  line-height: 1.65;
+  color: var(--muted);
+}
+.bt-fees input {
+  width: 85px;
+  height: 32px;
+  background: white;
+  color: var(--text);
+}
+.bt-fees .bt-error {
+  flex-basis: 100%;
+}
+.bt-run {
+  margin-left: auto;
+  min-width: 118px;
+}
+.bt-options .modal-body {
+  padding: 16px 20px;
+}
+.bt-option-list {
+  max-height: min(54vh, 550px);
+  overflow: auto;
+}
+.bt-option-list p {
+  padding: 26px;
+  text-align: center;
+}
+.bt-option {
+  width: 100%;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.bt-option + .bt-option {
+  border-top: 1px solid #edf2f8;
+}
+.bt-option:hover {
+  background: #f7f9ff;
+}
+.bt-option:focus-visible {
+  outline-offset: -2px;
+}
+.bt-option[aria-pressed="true"] {
+  background: var(--soft);
+}
+.bt-option-text {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  color: #627693;
+  font-size: 12px;
+}
+.bt-option-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bt-option-name strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.bt-option-name small {
+  white-space: nowrap;
+}
+.bt-option-key {
+  color: #3e587f;
+}
+.bt-mark {
+  display: grid;
+  place-items: center;
+  color: transparent;
+  border: 1px solid #c6d3e8;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.bt-mark.multi {
+  border-radius: 5px;
+}
+.bt-option[aria-pressed="true"] .bt-mark {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.bt-option-foot {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+}
+.bt-option-foot span {
+  margin-right: auto;
+}
+@container bt-settings (max-width: 850px) {
+  .bt-period {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .bt-timeline {
+    margin-left: 0;
+    grid-column: 1 / -1;
+  }
+  .bt-set-footer {
+    gap: 10px;
+  }
+}
+@container bt-settings (max-width: 660px) {
+  .bt-fees {
+    order: 0;
+  }
+  .bt-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .bt-set-footer .bt-times {
+    width: 100%;
+  }
+  .bt-run {
+    width: 100%;
+  }
+}
+@container bt-settings (max-width: 482px) {
+  .bt-period {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bt-periods {
+    width: 100%;
+    gap: 0;
+  }
+  .bt-periods button {
+    padding: 4px 0;
+    flex: 1;
+  }
+  .bt-set-footer > label:first-child {
+    width: 100%;
+  }
+  .bt-set-footer select {
+    flex: 1;
+  }
+}

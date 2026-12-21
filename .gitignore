@@ -1,0 +1,22 @@
+# 本地需求草稿与工具缓存
+/需求文档/
+/建站提示词*.md
+/目录结构*.md
+/开发顺序*.md
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tmp
+
+# 已发布的离线快照及三条回测显式加入版本库，后续新增的本地文件默认不提交。
+/local/

@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "revision": 8,
+  "items": [
+    {
+      "kind": "trade",
+      "id": "custom-ad680fd7-c90c-4dd9-857b-3532a88041f2",
+      "type": "rules",
+      "params": {
+        "profile": "bottom-single-v1",
+        "defaults": {
+          "range": "top",
+          "end": 1,
+          "order": "rank",
+          "held": "after",
+          "maxStocks": 1,
+          "refill": false,
+          "distribution": "equal",
+          "base": "cash",
+          "budget": 100,
+          "portion": 100,
+          "shortage": "priority"
+        },
+        "rules": [
+          {
+            "id": "leader",
+            "name": "空仓买第 1 名",
+            "description": "前一收盘空仓才买。次日开盘不高于信号日收盘价加 0.30 倍 14 日平均真实波幅，按可用资金整手买入。减仓后不加仓，清仓当天不开新仓。",
+            "action": "buy",
+            "enabled": true,
+            "time": "next",
+            "subject": "candidates",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "drop",
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          },
+          {
+            "id": "market",
+            "name": "大盘暂停开仓",
+            "description": "沪深 300 低于 10 日均线，且基础池中站上 20 日均线的股票占比低于 30% 并较前日下降，三项同时满足就暂停次日买入。",
+            "action": "buy",
+            "enabled": true,
+            "time": "next",
+            "subject": "candidates",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "drop",
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          },
+          {
+            "id": "risk-status",
+            "name": "风险警示清仓",
+            "description": "持股进入风险警示状态，在首个可卖开盘清仓。",
+            "action": "sell",
+            "enabled": true,
+            "time": "next",
+            "subject": "holdings",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "keep",
+            "validDays": 10000,
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          },
+          {
+            "id": "support",
+            "name": "跌破固定支撑止损线",
+            "description": "取信号日及此前共 10 日最低价，减去该价格的 2% 与 0.03 元中较大者。收盘低于这条线，下一可卖开盘清仓。",
+            "action": "sell",
+            "enabled": true,
+            "time": "next",
+            "subject": "holdings",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "keep",
+            "validDays": 10000,
+            "stopLoss": true,
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          },
+          {
+            "id": "ma60",
+            "name": "回落至 60 日均线",
+            "description": "收盘较买入日实际开盘价涨满 5% 后，收盘曾站上 60 日均线，再回到均线或以下就清仓。等于均线可在当天同时满足。",
+            "action": "sell",
+            "enabled": true,
+            "time": "next",
+            "subject": "holdings",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "keep",
+            "validDays": 10000,
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          },
+          {
+            "id": "trail",
+            "name": "从持仓高点回落 8%",
+            "description": "首次收盘涨满 5% 后，收盘较买入以来的盘中最高价回落至少 8% 就清仓。计入启动前和当天的最高价。",
+            "action": "sell",
+            "enabled": true,
+            "time": "next",
+            "subject": "holdings",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "keep",
+            "validDays": 10000,
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          },
+          {
+            "id": "tiers",
+            "name": "涨 5% 和 10% 分档减仓",
+            "description": "按买入日实际开盘价计算，收盘涨满 5% 或 10% 分别累计卖出原仓的 1/3 或 2/3，向下取整到百股。跨档只卖一笔，清仓优先。",
+            "action": "reduce",
+            "enabled": true,
+            "time": "next",
+            "subject": "holdings",
+            "target": "self",
+            "frequency": "daily",
+            "repeat": "daily",
+            "unfilled": "keep",
+            "validDays": 10000,
+            "steps": [
+              {
+                "mode": "once",
+                "logic": "all",
+                "conditions": []
+              }
+            ]
+          }
+        ]
+      },
+      "name": "放量探底 · 单股满仓",
+      "description": "空仓只买放量探底第 1 名，次日开盘超限不追、不递补。涨 5% 和 10% 分档减仓，跌破支撑止损线或触发盈利保护就清仓。含大盘暂停规则和原版税费、滑点。",
+      "builtin": false
+    }
+  ],
+  "conditions": []
+}

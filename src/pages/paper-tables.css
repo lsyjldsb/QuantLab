@@ -1,0 +1,321 @@
+.pt-card {
+  container-type: inline-size;
+  overflow: hidden;
+  --pt-pad: clamp(13px, 1.35cqw, 22px);
+}
+.pt-tabs,
+.pt-tabs button,
+.pt-tools,
+.pt-pager,
+.pt-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pt-tabs {
+  gap: 6px 24px;
+  padding: 0 var(--pt-pad);
+  border-bottom: 1px solid var(--line);
+}
+.pt-tabs button {
+  gap: 6px;
+  padding: 14px 0 12px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+  color: #52647f;
+}
+.pt-tabs button[aria-pressed="true"] {
+  border-color: currentColor;
+  color: var(--primary);
+  font-weight: 600;
+}
+.pt-tabs button:hover {
+  color: var(--primary);
+}
+.pt-tabs small {
+  padding: 0 6px;
+  background: #f0f3f8;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 19px;
+}
+.pt-tabs button[aria-pressed="true"] small {
+  background: var(--soft);
+}
+.pt-tabs > span {
+  color: var(--muted);
+  margin-left: auto;
+  font-size: 12px;
+}
+.pt-tools,
+.pt-pager {
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 11px var(--pt-pad);
+  font-size: 12px;
+}
+.pt-tools strong {
+  margin-right: auto;
+  font-size: 13px;
+}
+.pt-tools:has(strong:only-child:empty) {
+  display: none;
+}
+.pt-tools :is(select, input) {
+  height: 30px;
+  max-width: 100%;
+}
+.pt-tools input {
+  width: 190px;
+}
+.pt-pager {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.pt-pager button {
+  padding: 0 7px;
+}
+.pt-grid {
+  max-height: 560px;
+  overflow: auto;
+  scroll-padding-top: 42px;
+}
+.pt-grid:empty {
+  display: none;
+}
+.pt-grid table {
+  table-layout: fixed;
+}
+.pt-grid :is(th, td) {
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 9px 11px;
+  line-height: 1.55;
+}
+.pt-grid th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.pt-grid th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.pt-grid th button:hover,
+.pt-grid th:is([aria-sort="ascending"], [aria-sort="descending"]) {
+  color: var(--primary);
+}
+.pt-grid :is(th, td):first-child {
+  width: 172px;
+  text-align: left;
+  padding-left: var(--pt-pad);
+}
+.pt-grid :is(th, td):last-child {
+  padding-right: var(--pt-pad);
+}
+.pt-grid tbody .pt-line {
+  cursor: pointer;
+}
+.pt-grid .pt-line:hover,
+.pt-line:has([aria-expanded="true"]) {
+  background: #f7faff;
+}
+.pt-grid .pt-line button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+}
+.pt-line button > .icon {
+  color: #8092ae;
+  transition: transform 0.15s;
+}
+.pt-line button[aria-expanded="true"] > .icon {
+  transform: rotate(90deg);
+  color: var(--primary);
+}
+.pt-line .btr-stock {
+  display: inline-block;
+}
+.pt-line .btr-stock small {
+  display: inline-block;
+}
+.pt-top {
+  display: block;
+  font-weight: 500;
+}
+.pt-top + small {
+  color: var(--muted);
+  display: block;
+}
+.pt-positions .pt-line td:nth-child(5) .pt-top {
+  font-weight: 600;
+}
+.pt-positions .pt-line td:nth-child(6) {
+  font-size: 12px;
+  color: #52647f;
+}
+.pt-grid .pt-detail td {
+  background: #f7faff;
+  padding-block: 14px;
+  color: #50637e;
+  font-size: 12px;
+}
+.pt-detail:not(.pt-rich) dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.pt-detail:not(.pt-rich) dd {
+  color: var(--text);
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+.pt-detail:not(.pt-rich) p + p,
+.pt-detail:not(.pt-rich) dl + p {
+  margin-top: 7px;
+}
+.pt-empty {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pt-plans,
+.pt-rules {
+  font-size: 12px;
+}
+.pt-closed:not(:empty) {
+  border-top: 1px solid var(--line);
+}
+:is(.pt-plans, .pt-rules) .pt-grid :is(th, .pt-line td):last-child {
+  width: 30%;
+  text-align: left;
+}
+:is(.pt-plans, .pt-rules) .pt-grid td {
+  font-size: 12px;
+}
+.pt-summary {
+  gap: 6px 22px;
+  padding: 12px var(--pt-pad);
+  background: #f7f9fc;
+  color: #576b8a;
+}
+.pt-summary b {
+  color: var(--text);
+  margin-left: 4px;
+}
+.pt-report {
+  padding: 10px var(--pt-pad);
+  color: #50637e;
+  line-height: 1.85;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.pt-report :is(b, .tag) {
+  margin-right: 7px;
+}
+.pt-report b {
+  color: var(--text);
+}
+.pt-report summary {
+  color: var(--primary);
+  cursor: pointer;
+}
+@container (max-width:1020px) {
+  .pt-grid :is(th, td) {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .pt-grid :is(th, td):first-child {
+    width: 117px;
+  }
+  .pt-line .btr-stock small {
+    display: block;
+    margin: 0;
+  }
+  .pt-grid .btr-stock {
+    padding: 3px 6px;
+  }
+  .pt-tabs {
+    gap: 0 15px;
+  }
+}
+@container (max-width:740px) {
+  .pt-tabs {
+    gap: 0 12px;
+  }
+  .pt-tabs button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .pt-tabs > span {
+    display: none;
+  }
+  .pt-grid table,
+  .pt-grid tbody,
+  .pt-grid .pt-detail,
+  .pt-grid .pt-detail td:first-child {
+    display: block;
+    width: 100%;
+  }
+  .pt-grid .pt-line {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px var(--pt-pad);
+    gap: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pt-grid thead {
+    display: none;
+  }
+  .pt-grid .pt-line td:is(:first-child, :last-child, :nth-child(n)) {
+    padding: 0;
+    text-align: left;
+    border: 0;
+    width: auto;
+  }
+  .pt-grid .pt-line td:first-child,
+  :is(.pt-plans, .pt-rules) .pt-line td:last-child {
+    grid-column: 1/-1;
+  }
+  .pt-grid .pt-line td[data-caption]::before {
+    content: attr(data-caption);
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .pt-grid .pt-line .btr-stock small {
+    display: inline;
+    margin-left: 4px;
+  }
+}
+@container (max-width:475px) {
+  .pt-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 6px;
+  }
+  .pt-tabs button {
+    justify-content: center;
+    padding: 8px 0 6px;
+  }
+  .pt-grid .pt-line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pt-tools strong {
+    width: 100%;
+  }
+  .pt-tools input {
+    flex: 1;
+  }
+}

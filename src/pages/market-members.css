@@ -1,0 +1,103 @@
+.qm-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  color: #526582;
+  font-size: 13px;
+}
+.qm-summary strong {
+  font-size: 16px;
+}
+.qm-history {
+  margin-top: 12px;
+}
+.qm-members .modal-body {
+  padding: 0;
+}
+.qm-members .qm-summary {
+  padding: 14px 22px;
+  justify-content: space-between;
+}
+.qm-scroll {
+  max-height: min(56dvh, 570px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 44px;
+}
+.qm-scroll thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.qm-scroll :is(th, td) {
+  text-align: right;
+  padding: 10px 16px;
+}
+.qm-scroll :is(th, td):first-child {
+  padding-left: 22px;
+  text-align: left;
+}
+.qm-scroll th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.qm-scroll th:not([aria-sort="none"]) button,
+.qm-scroll th button:hover,
+.qm-scroll tbody tr:is(:hover, :focus-within) button {
+  color: var(--primary);
+}
+.qm-scroll tbody tr {
+  cursor: pointer;
+}
+.qm-scroll tbody tr:is(:hover, :focus-within) {
+  background: #f4f7ff;
+}
+.qm-scroll td button {
+  text-align: left;
+  font-weight: 600;
+}
+.qm-scroll td small {
+  margin-left: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.qm-pager {
+  color: #526582;
+  border-top: 1px solid var(--line);
+  padding: 10px 16px 10px 22px;
+}
+.qm-pager .row {
+  gap: 4px;
+}
+.qm-pager select {
+  height: 31px;
+  font-size: 12px;
+  padding: 0 4px;
+}
+@media (max-width: 580px) {
+  .qm-members .qm-summary,
+  .qm-pager {
+    padding: 10px 12px;
+    font-size: 12px;
+    gap: 6px 10px;
+  }
+  .qm-scroll :is(th, td) {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  .qm-scroll :is(th, td):first-child {
+    padding-left: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .qm-scroll td small {
+    display: block;
+    margin: 0;
+  }
+  .qm-scroll {
+    scrollbar-gutter: auto;
+  }
+}

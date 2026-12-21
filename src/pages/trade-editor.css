@@ -1,0 +1,548 @@
+/* Keep the dialog title and actions visible when rules grow to several steps. */
+.tr-dialog[open],
+.tr-dialog > .modal-body,
+.tr-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.tr-dialog > .modal-top,
+.tr-foot {
+  flex: none;
+}
+.tr-dialog > .modal-body {
+  padding: 0;
+}
+.tr {
+  font-size: 13px;
+  --tr-pad: 24px;
+}
+.tr .tr-inner,
+.tr-rule-body,
+.tr-chooser {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--tr-pad) 16px;
+  scroll-padding-block: 14px;
+}
+.tr .tr-chooser {
+  padding-block: 20px 24px;
+}
+.tr h3 {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tr small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #697a94;
+}
+.tr-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 16px;
+}
+.tr-tiles button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.tr-tiles button > span {
+  width: 40px;
+  height: 40px;
+  color: #3460d5;
+  background: var(--soft);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.tr-tiles [data-preset="multi"] > span {
+  color: #07876e;
+  background: #e5f8f1;
+}
+.tr-tiles [data-preset="signal"] > span {
+  color: #8050ce;
+  background: #f3edff;
+}
+.tr-tiles [data-preset="batch"] > span {
+  color: #bc7417;
+  background: #fff2dc;
+}
+.tr-tiles [data-preset="weekly"] > span {
+  color: #087b8a;
+  background: #e5f7fa;
+}
+.tr-tiles [data-preset="empty"] {
+  border-style: dashed;
+}
+.tr-tiles [data-preset="empty"] > span {
+  color: #62758c;
+  background: #eef2f6;
+}
+.tr-tiles button > .icon {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  color: #9aaac1;
+}
+.tr-tiles strong {
+  font-size: 15px;
+  grid-column: 1/-1;
+}
+.tr-tiles small {
+  grid-column: 1/-1;
+}
+.tr-tiles button:is(:hover, :focus-visible) {
+  background: #f7faff;
+  border-color: #a6c0ff;
+  box-shadow: 0 3px 10px #2f65e70c;
+}
+.tr-tiles button:is(:hover, :focus-visible) :is(strong, .icon) {
+  color: var(--primary);
+}
+.tr-inner > section,
+.tr-rule-body > section,
+.tr-allocation,
+.tr-swap-settings:not([hidden]),
+.tr-stopmark,
+.tr-specific > .tr-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  min-width: 0;
+}
+.tr-stopmark {
+  padding: 12px 14px;
+  gap: 4px;
+  border-radius: 8px;
+  background: #f5f8fe;
+}
+.tr-stopmark small {
+  padding-left: 22px;
+}
+.tr-swap .tr-check {
+  color: #335079;
+}
+.tr-swap:has([name="swapEnabled"]:checked) .tr-check {
+  color: var(--primary);
+}
+.tr-inner > section,
+.tr-rule-body > section {
+  padding-block: 15px;
+}
+.tr-inner > section + section,
+.tr-rule-body > section + section {
+  border-top: 1px solid var(--line);
+}
+.tr-rule-body > section:last-child {
+  padding-bottom: 0;
+}
+.tr .between {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tr .tabs button {
+  padding: 4px 11px;
+  font-size: 12px;
+}
+.tr-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 12px 16px;
+  min-width: 0;
+}
+.tr-grid > label:not(.tr-check),
+.tr-specific > label:not(.tr-check) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: #425470;
+}
+.tr-grid :is(input, select):not([type="checkbox"]),
+.tr-input input {
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--text);
+  width: 100%;
+  height: 34px;
+  text-overflow: ellipsis;
+}
+.tr-input {
+  display: block;
+  position: relative;
+}
+.tr .tr-input input[type="number"] {
+  appearance: textfield;
+  padding-right: 49px;
+}
+.tr-input input::-webkit-inner-spin-button,
+.tr-input input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.tr-input span {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #75849c;
+  pointer-events: none;
+}
+.tr-specific > label:not(.tr-check) {
+  max-width: 300px;
+}
+.tr-check,
+.tr-weight {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #354966;
+  cursor: pointer;
+}
+.tr-check input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.tr-grid .tr-check:only-child {
+  min-height: 22px;
+}
+.tr-grid:has(select, input[type="number"]) .tr-check {
+  min-height: 34px;
+}
+.tr-weight {
+  gap: 10px;
+  flex-wrap: wrap;
+  cursor: default;
+}
+.tr-weight button {
+  max-width: 100%;
+  height: auto;
+  min-height: 30px;
+  padding-block: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tr-tie:empty {
+  display: none;
+}
+.tr-note {
+  background: #f2f6fd;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #455e85;
+  overflow-wrap: anywhere;
+}
+.tr-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.tr-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tr-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  padding: 10px 12px 10px 6px;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #e0e7f2;
+  border-radius: 9px;
+  background: white;
+}
+.tr-row:hover {
+  border-color: #b7ccf7;
+}
+.tr-row.tr-over {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.tr-row.tr-off {
+  background: #f8f9fc;
+}
+.tr-handle {
+  cursor: grab;
+  align-self: stretch;
+  color: #92a2ba;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.tr-handle .icon {
+  pointer-events: none;
+}
+.tr-handle:is(:hover, :focus-visible) {
+  background: var(--soft);
+  color: var(--primary);
+}
+.tr-handle:active {
+  cursor: grabbing;
+}
+.tr-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 4px 8px;
+  text-align: left;
+}
+.tr-content strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.tr-content p {
+  flex-basis: 100%;
+  min-width: 0;
+  color: #617492;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.tr-content small {
+  color: var(--primary);
+}
+.tr-off .tr-content :is(strong, p) {
+  color: #7f8da3;
+}
+.tr-content:hover strong {
+  color: var(--primary);
+}
+.tr-act {
+  padding: 2px 7px;
+  font-size: 12px;
+  line-height: 1.45;
+  border-radius: 5px;
+  color: var(--primary);
+  background: var(--soft);
+}
+.tr-buy,
+.tr-act.tr-add {
+  color: #cc3243;
+  background: #ffedf0;
+}
+.tr-reduce {
+  color: #a65d0b;
+  background: #fff1dc;
+}
+.tr-sell {
+  color: #007454;
+  background: #e0f8ef;
+}
+.tr-off .tr-act {
+  color: #748199;
+  background: #ebeff6;
+}
+.tr-ops {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tr-ops .icon-btn {
+  height: 29px;
+  width: 29px;
+}
+.tr-ops [data-t="delete"]:hover {
+  color: #c53243;
+  background: #ffedef;
+}
+.tr-ops .qs-link {
+  font-size: 12px;
+  padding-inline: 6px;
+}
+.tr-toggle {
+  position: relative;
+  padding-left: 33px;
+  padding-block: 6px;
+  font-size: 12px;
+  color: #566986;
+  white-space: nowrap;
+}
+.tr-toggle::before,
+.tr-toggle::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 10px;
+}
+.tr-toggle::before {
+  width: 27px;
+  height: 16px;
+  left: 0;
+  background: var(--primary);
+}
+.tr-toggle::after {
+  width: 12px;
+  height: 12px;
+  left: 13px;
+  background: white;
+}
+.tr-off .tr-toggle::before {
+  background: #bbc6d5;
+}
+.tr-off .tr-toggle::after {
+  left: 2px;
+}
+.tr-first {
+  height: 56px;
+  border-radius: 8px;
+  border: 1px dashed #bbccef;
+  color: var(--primary);
+}
+.tr-first:hover {
+  background: var(--soft);
+}
+.tr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px var(--tr-pad);
+  border-top: 1px solid var(--line);
+  background: white;
+}
+.tr-foot .qs-error {
+  flex: 1;
+  min-width: min(190px, 100%);
+  overflow-wrap: anywhere;
+  max-height: 16dvh;
+  overflow: auto;
+}
+.tr-foot .qs-error:empty {
+  display: none;
+}
+.tr-foot .qe-actions {
+  margin-left: auto;
+}
+.tr-foot [data-t="trial"] {
+  color: var(--primary);
+}
+@media (max-width: 980px) {
+  .tr-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tr-tiles button {
+    padding: 14px;
+    row-gap: 4px;
+  }
+  .tr-tiles button > span {
+    margin-bottom: 4px;
+  }
+  .tr-tiles small {
+    align-self: start;
+  }
+  .tr {
+    --tr-pad: 18px;
+  }
+  .tr-grid {
+    column-gap: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .tr-grid:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tr-row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    padding-block: 10px;
+  }
+  .tr-ops {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+  .tr-ops .tr-toggle {
+    margin-right: auto;
+  }
+}
+@media (max-width: 650px) {
+  .tr {
+    --tr-pad: 14px;
+  }
+  .tr-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tr-grid > :last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .tr-grid :is(select, input):not([type="checkbox"]) {
+    padding-inline: 7px;
+  }
+  .tr .tr-input input[type="number"] {
+    padding-right: 45px;
+  }
+  .tr-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .tr-tiles button {
+    grid-template-columns: 36px 1fr auto;
+    gap: 3px 12px;
+    padding: 12px;
+  }
+  .tr-tiles button > span {
+    grid-row: 1/3;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  .tr-tiles button > .icon {
+    grid-row: 1/3;
+    grid-column: 3;
+    align-self: center;
+  }
+  .tr-tiles :is(strong, small) {
+    grid-column: 2;
+  }
+  .tr-tiles strong {
+    font-size: 14px;
+  }
+  .tr-foot {
+    padding-block: 11px;
+  }
+  .tr-foot .btn {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 450px) {
+  .tr-grid,
+  .tr-grid:has(> :nth-child(4)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tr-ops {
+    grid-column: 1/-1;
+    padding-left: 6px;
+  }
+  .tr-foot .btn .icon {
+    display: none;
+  }
+}

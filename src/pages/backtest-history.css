@@ -1,0 +1,287 @@
+.btc {
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.btc {
+  --inset: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.btc-ids,
+.btc-account,
+.btc-line,
+.btc-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.btc-ids button {
+  border-radius: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 15px;
+  background: #f0f5ff;
+  text-align: left;
+  min-width: 0;
+}
+.btc-ids button:last-child {
+  background: #fff6e9;
+}
+.btc-ids button:hover {
+  box-shadow: 0 0 0 1px var(--primary) inset;
+}
+.btc-ids span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.btc-ids strong {
+  font-size: 14px;
+}
+.btc-ids svg {
+  margin-left: auto;
+  color: #5e7393;
+}
+.btc-ids b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--primary);
+  color: white;
+  font-size: 16px;
+  flex: none;
+}
+.btc-ids button:last-child b {
+  background: #e38b2c;
+}
+.btc-conditions {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 14px;
+}
+.btc-condition {
+  display: grid;
+  grid-template-columns: 115px 1fr 1fr;
+  gap: 14px;
+  padding: 5px 0;
+  line-height: 1.65;
+}
+.btc-condition + .btc-condition {
+  border-top: 1px solid #edf1f6;
+}
+.btc-condition b {
+  font-weight: 500;
+  color: #526786;
+}
+.btc-conditions > p,
+.btc-conditions summary {
+  padding: 4px 0;
+  color: var(--primary);
+  font-size: 12px;
+}
+.btc-conditions summary {
+  cursor: pointer;
+}
+.btc-condition b small {
+  color: #ae6712;
+}
+.btc-conditions > p {
+  color: var(--muted);
+}
+.btc-alert,
+.btc-only {
+  border-radius: 7px;
+  background: #fff7e9;
+  color: #955511;
+  padding: 8px 12px;
+}
+.btc-only {
+  background: #edf4ff;
+  color: #2755c4;
+}
+.btc-main {
+  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.btc-main .btr-graph {
+  padding: 0;
+  min-width: 0;
+}
+.btc-main .btr-graph h3 {
+  font-size: 13px;
+}
+.btc-main .btr-legend {
+  margin: 4px 0;
+  gap: 4px 12px;
+  padding: 3px 9px;
+}
+.btc-main .btr-plot {
+  height: 168px;
+}
+.btc-metrics {
+  width: 100%;
+  overflow-x: auto;
+}
+.btc-metrics table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.btc-metrics th,
+.btc-metrics td {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 9px;
+}
+.btc-metrics th {
+  color: #607291;
+  font-weight: 500;
+}
+.btc-metrics thead {
+  background: #f5f8fc;
+}
+.btc-metrics th:first-child {
+  text-align: left;
+}
+.btc-first {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.btc-first button {
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #f8fafe;
+  border: 1px solid var(--line);
+  text-align: left;
+  display: grid;
+  align-content: start;
+}
+.btc-first button:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+.btc-first strong {
+  display: block;
+  font-size: 15px;
+  color: inherit;
+}
+.btc-first button:not(:disabled) {
+  border-color: #b9cffa;
+  background: #f3f7ff;
+  color: #2558cc;
+}
+.btc-first button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+.btc-date {
+  flex-wrap: wrap;
+  scroll-margin-block: 90px;
+}
+.btc-date select {
+  height: 30px;
+}
+.btc-date h3 {
+  margin-right: 8px;
+}
+.btc-date small {
+  margin-left: auto;
+}
+.btc-account > div,
+.btc-line > div {
+  padding: 10px 14px;
+  min-width: 0;
+}
+.btc-account {
+  background: #f6f8fc;
+  border-radius: 8px;
+  color: #53698a;
+}
+.btc-account b {
+  color: var(--text);
+}
+.btc-line {
+  border-bottom: 1px solid var(--line);
+}
+.btc-line.different {
+  background: #fffbf2;
+}
+.btc-line small {
+  line-height: 1.6;
+}
+.btc-line strong + small {
+  display: inline;
+}
+.btc-line > div + div,
+.btc-account > div + div {
+  border-left: 1px solid var(--line);
+}
+.btc-day [data-more] {
+  margin: 10px;
+}
+@media (max-width: 900px) {
+  .btc-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .btc-ids,
+  .btc-first {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .btc-first button {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 9px;
+    padding: 7px;
+  }
+  .btc-first strong {
+    font-size: 13px;
+  }
+  .btc-condition {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+  .btc-condition b {
+    grid-column: 1/-1;
+    font-weight: 600;
+  }
+  .btc-metrics table {
+    font-size: 12px;
+  }
+  .btc-metrics th,
+  .btc-metrics td {
+    padding: 5px;
+  }
+  .btc-date {
+    gap: 6px;
+  }
+  .btc-date h3 {
+    font-size: 13px;
+    margin: 0;
+  }
+  .btc-date select {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .btc-date small {
+    margin: 0;
+  }
+  .btc-account,
+  .btc-line {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .btc-account > div,
+  .btc-line > div {
+    padding: 8px 6px;
+  }
+}

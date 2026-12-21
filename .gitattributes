@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.command text eol=lf
+*.png binary
+local/** -text -eol whitespace=cr-at-eol
+*.bin binary
+*.day binary
+*.state binary
